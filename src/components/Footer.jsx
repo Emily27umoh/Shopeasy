@@ -38,6 +38,7 @@ const helpLinks = [
   { label: 'Chat with us', to: '/contact' },
   { label: 'Help Center', to: '#' },
   { label: 'Contact Us', to: '/contact' },
+  { label: 'Email us', to: '#'},
 ]
 
 const usefulLinks = [
@@ -57,7 +58,6 @@ const aboutLinks = [
   { label: 'Blog', to: '#' },
 ]
 
-const privacyLinks = [{ label: 'Privacy Notice', to: '#' }]
 
 const sellLinks = [
   { label: 'Sell on ShopEasy', to: '#' },
@@ -90,7 +90,6 @@ function Footer() {
         {/* COLUMN 2: About, and Privacy underneath */}
         <div className="space-y-8">
           <FooterSection title="About ShopEasy" links={aboutLinks} />
-          <FooterSection title="Privacy" links={privacyLinks} />
         </div>
 
         {/* COLUMN 3: Make money */}
