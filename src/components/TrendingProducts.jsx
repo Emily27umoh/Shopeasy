@@ -67,7 +67,7 @@ function TrendingProducts() {
           <ProductRow title="Trending Products" products={trending}  />
           <ProductRow title="Electronics" products={electronics} />
           <ProductRow title="Fashion" products={fashion} />
-          <ProductRow title="jewelery" products={jewelery} />
+          <ProductRow title="Jewelery" products={jewelery} />
         </>
       )}
     </section>
