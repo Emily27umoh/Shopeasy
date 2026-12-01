@@ -47,16 +47,13 @@ const usefulLinks = [
   { label: 'How to return a product', to: '#' },
   { label: 'Corporate and bulk purchases', to: '#' },
   { label: 'Report a product', to: '#' },
-  { label: 'Dispute Resolution Policy', to: '#' },
+  { label: 'Dispute Resolution  Policy', to: '#' },
 ]
 
 const aboutLinks = [
-  { label: 'About us', to: '#' },
-  { label: 'Careers', to: '#' },
-  { label: 'Terms and Conditions', to: '#' },
-  { label: 'Payment Information Guidelines', to: '#' },
-  { label: 'Flash Sales', to: '/shop' },
-  { label: 'Black Friday', to: '/shop' },
+  { label: 'Service', to: '#' },
+  { label: 'Shop', to: '/shop' },
+  { label: 'Cart', to: '/cart' },
   { label: 'Blog', to: '#' },
 ]
 
