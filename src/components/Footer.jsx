@@ -41,15 +41,7 @@ const helpLinks = [
   { label: 'Email us', to: '#'},
 ]
 
-const usefulLinks = [
-  { label: 'Service Center', to: '/services' },
-  { label: 'How to shop on ShopEasy', to: '/shop' },
-  { label: 'Delivery options and timelines', to: '#' },
-  { label: 'How to return a product', to: '#' },
-  { label: 'Corporate and bulk purchases', to: '#' },
-  { label: 'Report a product', to: '#' },
-  { label: 'Dispute Resolution  Policy', to: '#' },
-]
+
 
 const aboutLinks = [
   { label: 'Service', to: '#' },
@@ -84,7 +76,6 @@ function Footer() {
             space-y-8 puts a gap between them. */}
         <div className="space-y-8">
           <FooterSection title="Need help?" links={helpLinks} />
-          <FooterSection title="Useful links" links={usefulLinks} />
         </div>
 
         {/* COLUMN 2: About, and Privacy underneath */}
