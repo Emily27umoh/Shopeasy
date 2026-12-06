@@ -72,8 +72,7 @@ function ProductRow({ title, products, showWhy = false }) {
                 <p className="mt-1 font-bold">{formatPrice(p.price)}</p>
 
                 <button
-                  onClick={() => {addToCart(p)
-  navigate('/cart')} }
+                  onClick={() => {addToCart(p); navigate('/cart')} }
                   className="mt-auto w-full bg-green-700 text-white rounded-lg py-2 text-sm font-semibold hover:bg-green-800"
                 >
                   Add to Cart

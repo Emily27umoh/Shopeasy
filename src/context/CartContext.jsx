@@ -3,7 +3,24 @@ import { createContext, useContext, useState, useEffect } from 'react'
 const CartContext = createContext()
 
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState([])
+  // ⭐ Load the saved cart when the site opens
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem('shopeasy-cart')
+      return saved ? JSON.parse(saved) : []
+    } catch {
+      return []
+    }
+  })
+
+  // ⭐ Save the cart every time it changes
+  useEffect(() => {
+    try {
+      localStorage.setItem('shopeasy-cart', JSON.stringify(cart))
+    } catch (err) {
+      console.error(err)
+    }
+  }, [cart])
 
   function addToCart(product) {
     const existing = cart.find((item) => item.id === product.id)
