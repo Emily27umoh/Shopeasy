@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 
@@ -76,11 +76,13 @@ function ProductRow({ title, products, showWhy = false }) {
                 className="bg-white border rounded-xl p-3 shadow-sm flex flex-col"
               >
                 <div className="relative bg-white rounded-lg h-40 overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full h-full object-contain p-2"
-                  />
+                  <Link to={`/product/${p.id}`} className="block w-full h-full">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain p-2"
+                    />
+                  </Link>
 
                   {/* ⭐ THE WISHLIST HEART.
                       onClick runs toggleWishlist for THIS product.
@@ -99,8 +101,10 @@ function ProductRow({ title, products, showWhy = false }) {
                   </button>
                 </div>
 
-                <h3 className="mt-3 font-semibold text-sm line-clamp-2 min-h-10">
-                  {p.name}
+               <h3 className="mt-3 font-semibold text-sm line-clamp-2 min-h-10">
+                  <Link to={`/product/${p.id}`} className="hover:text-green-700">
+                    {p.name}
+                  </Link>
                 </h3>
 
                 <p className="text-xs text-gray-500 mt-1">

@@ -6,6 +6,7 @@ import Cart from './pages/Cart'
 import Contact from './pages/Contact'
 import Shop from './pages/Shop'
 import Wishlist from './pages/Wishlist'
+import ProductDetails from './pages/ProductDetails'
 import Footer from './components/Footer'
 
 
@@ -22,6 +23,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/ProductDetails/:id" element={<ProductDetails />} />
         </Routes>
       </main>
       <Footer />
