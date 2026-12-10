@@ -24,9 +24,10 @@ function Navbar() {
     <nav className="bg-emerald-600 text-white">
       <div className="px-4 sm:px-6 py-4 flex items-center justify-between">
 
-        <Link to="/" className="text-xl font-bold">
-          ShopEasy
-        </Link>
+        <Link to="/" className="flex items-center gap-3">
+            {/* If you have no logo image, delete this <img> line. */}
+            <img src="/logo.png" alt="ShopEasy logo" className="h-10 w-15 rounded" />
+          </Link>
 
         {/* Page links: laptops only */}
         <div className="hidden md:flex gap-6">

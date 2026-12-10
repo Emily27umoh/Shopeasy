@@ -54,10 +54,8 @@ function TrendingProducts() {
         <div>
           <p className="text-red-600">{error}</p>
           <button
-            onClick={() => window.location.reload()}
-            className="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800"
-          >
-            Try again
+ onClick={() => window.location.reload()}
+            className="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800" > Try again
           </button>
         </div>
       )}
