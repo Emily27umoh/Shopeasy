@@ -36,7 +36,7 @@ function Newsletter() {
     >
       {/* ⭐ OVERLAY: a see-through dark layer over the photo so the text is easy to read.
           Change 70 to a smaller number for a lighter photo, or bigger for darker. */}
-      <div className="absolute inset-0 bg-black/70"></div>
+      <div className="absolute inset-0 bg-black/50"></div>
 
       {/* ⭐ CONTENT: "relative" lifts it above the overlay.
           RESPONSIVE GRID:
