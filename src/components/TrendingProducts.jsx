@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import ProductRow from './ProductRow'
+import AdBanner from './AdBanner'
 
 // The API prices are in dollars. Change this number to the current rate.
 const NAIRA_RATE = 1500
@@ -53,8 +54,7 @@ function TrendingProducts() {
       {error && (
         <div>
           <p className="text-red-600">{error}</p>
-          <button
- onClick={() => window.location.reload()}
+          <button onClick={() => window.location.reload()}
             className="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800" > Try again
           </button>
         </div>
@@ -64,7 +64,29 @@ function TrendingProducts() {
         <>
           <ProductRow title="Trending Products" products={trending}  />
           <ProductRow title="Electronics" products={electronics} />
+          {/* ⭐ The advert bar. Change the words to anything you like. */}
+          <AdBanner
+            image="/adbanner.jpg"
+            tag="New season"
+            title="Fresh Fashion Deals"
+            text="Discover the latest styles at prices you will love."
+            buttonText="Shop Fashion"
+            link="/shop"
+            highlight="UP TO 40% OFF"
+          />
           <ProductRow title="Fashion" products={fashion} />
+          {/* ⭐ The advert bar. Change the words to anything you like. */}
+          <AdBanner
+            image="/ad.jpg"
+            tag="New season"
+            title="Fresh Fashion Deals"
+            text="Discover the latest styles at prices you will love."
+            buttonText="Shop Fashion"
+            link="/shop"
+            highlight="UP TO 40% OFF"
+          />
+
+
           <ProductRow title="Jewelery" products={jewelery} />
         </>
       )}
