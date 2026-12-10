@@ -10,7 +10,6 @@ import ProductDetails from './pages/ProductDetails'
 import Footer from './components/Footer'
 
 
-
 function App() {
   return (
     <div>
@@ -24,7 +23,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/ProductDetails/:id" element={<ProductDetails />} />
         </Routes>
       </main>
       <Footer />

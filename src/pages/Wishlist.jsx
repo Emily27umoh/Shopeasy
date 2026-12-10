@@ -35,14 +35,20 @@ function Wishlist() {
               key={p.id}
               className="bg-white border rounded-xl p-3 shadow-sm flex flex-col"
             >
-              <img
-                src={p.image}
-                alt={p.name}
-                className="w-full h-40 object-contain p-2"
-              />
+              <Link to={`/product/${p.id}`}>
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  className="w-full h-40 object-contain p-2"
+                />
+              </Link>
+
               <h2 className="mt-3 font-semibold text-sm line-clamp-2 min-h-10">
-                {p.name}
+                <Link to={`/product/${p.id}`} className="hover:text-green-700">
+                  {p.name}
+                </Link>
               </h2>
+
               <p className="mt-1 font-bold">{formatPrice(p.price)}</p>
 
               <button
@@ -54,6 +60,7 @@ function Wishlist() {
               >
                 Add to Cart
               </button>
+
               <button
                 onClick={() => toggleWishlist(p)}
                 className="mt-2 w-full border rounded-lg py-2 text-sm hover:bg-gray-100"

@@ -29,7 +29,7 @@ function Cart() {
           to="/shop"
           className="text-green-700 font-semibold text-sm hover:underline"
         >
-          Continue Shopping →
+          Continue Shopping 
         </Link>
       </div>
 
