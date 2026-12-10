@@ -106,7 +106,7 @@ function ProductRow({ title, products, showWhy = false }) {
                     addToCart(p)
                     navigate('/cart')
                   }}
-                  className="mt-auto w-full bg-green-700 text-white rounded-lg py-2 text-sm font-semibold hover:bg-green-800"
+                  className="mt-auto w-full bg-green-700 text-white rounded-lg py-2 text-sm font-semibold hover:bg-green-800 cursor-pointer"
                 >
                   Add to Cart
                 </button>
