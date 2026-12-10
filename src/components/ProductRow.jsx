@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import { useWishlist } from '../context/WishlistContext'
 
-// ⭐ How many cards to show on each page. Change this number if you like.
+// How many cards to show on each page
 const PER_PAGE = 5
 
 const reasons = [
@@ -19,32 +18,25 @@ function formatPrice(amount) {
 
 function ProductRow({ title, products, showWhy = false }) {
   const { addToCart } = useCart()
-  const { toggleWishlist, isInWishlist } = useWishlist()
   const navigate = useNavigate()
 
-  // ⭐ page = which page we are on. 0 is the first page, 1 is the second...
+  // page 0 = first page, page 1 = second page, and so on
   const [page, setPage] = useState(0)
-
-  // ⭐ How many pages do we need? 8 products / 5 per page = 1.6, rounded UP to 2
   const totalPages = Math.ceil(products.length / PER_PAGE)
 
-  // ⭐ Cut out ONLY the products for the current page.
-  // Page 0 = products 0 to 4. Page 1 = products 5 to 9. And so on.
+  // Only the 5 products for the current page
   const visibleProducts = products.slice(page * PER_PAGE, (page + 1) * PER_PAGE)
 
   return (
     <div className="mb-10">
-      {/* Title and the two arrow buttons */}
+      {/* Title and arrows */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold">{title}</h2>
 
         <div className="flex items-center gap-2">
-          {/* Small text like "1 / 2" so people know where they are */}
           <span className="text-sm text-gray-500 mr-1">
             {page + 1} / {totalPages}
           </span>
-
-          {/* ⭐ Previous: go back one page. Disabled on the first page. */}
           <button
             onClick={() => setPage(page - 1)}
             disabled={page === 0}
@@ -52,8 +44,6 @@ function ProductRow({ title, products, showWhy = false }) {
           >
             ‹
           </button>
-
-          {/* ⭐ Next: go forward one page. Disabled on the last page. */}
           <button
             onClick={() => setPage(page + 1)}
             disabled={page >= totalPages - 1}
@@ -66,15 +56,14 @@ function ProductRow({ title, products, showWhy = false }) {
 
       <div className={showWhy ? 'grid gap-6 lg:grid-cols-[1fr_15rem]' : ''}>
         <div className="min-w-0">
-          {/* ⭐ A normal grid now, not a scrolling row:
-              2 columns on phones, 3 on tablets, 5 on laptops */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {/* ⭐ We map over visibleProducts (only 5), not all products */}
             {visibleProducts.map((p) => (
+              // ONE card = ONE big box. Everything below goes inside it.
               <div
                 key={p.id}
                 className="bg-white border rounded-xl p-3 shadow-sm flex flex-col"
               >
+                {/* IMAGE BOX (opens here and closes once, below the heart) */}
                 <div className="relative bg-white rounded-lg h-40 overflow-hidden">
                   <Link to={`/product/${p.id}`} className="block w-full h-full">
                     <img
@@ -84,24 +73,14 @@ function ProductRow({ title, products, showWhy = false }) {
                     />
                   </Link>
 
-                  {/* ⭐ THE WISHLIST HEART.
-                      onClick runs toggleWishlist for THIS product.
-                      isInWishlist(p.id) is true when the product is saved,
-                      so we show a filled red heart. If not, an empty gray one. */}
-                  <button
-                    onClick={() => toggleWishlist(p)}
-                    title="Save to wishlist"
-                    className={`absolute top-2 right-2 bg-white border rounded-full w-8 h-8 text-lg ${
-                      isInWishlist(p.id)
-                        ? 'text-red-500'
-                        : 'text-gray-400 hover:text-red-500'
-                    }`}
-                  >
-                    {isInWishlist(p.id) ? '♥' : '♡'}
+                  {/* Heart button (the wishlist comes later) */}
+                  <button className="absolute top-2 right-2 bg-white border rounded-full w-8 h-8 text-gray-400 hover:text-red-500">
+                    ♡
                   </button>
                 </div>
 
-               <h3 className="mt-3 font-semibold text-sm line-clamp-2 min-h-10">
+                {/* NAME: this sits inside the card, after the image box */}
+                <h3 className="mt-3 font-semibold text-sm line-clamp-2 min-h-10">
                   <Link to={`/product/${p.id}`} className="hover:text-green-700">
                     {p.name}
                   </Link>
@@ -113,7 +92,6 @@ function ProductRow({ title, products, showWhy = false }) {
 
                 <p className="mt-1 font-bold">{formatPrice(p.price)}</p>
 
-                {/* Add to cart, then go to the Cart page */}
                 <button
                   onClick={() => {
                     addToCart(p)
@@ -124,6 +102,7 @@ function ProductRow({ title, products, showWhy = false }) {
                   Add to Cart
                 </button>
               </div>
+              // The card box closes right here, after the Add to Cart button
             ))}
           </div>
         </div>
