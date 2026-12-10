@@ -15,8 +15,9 @@ function Navbar() {
 
   const links = [
     { label: 'Home', to: '/' },
+    { label: 'About', to: '/about' },
     { label: 'Shop', to: '/shop' },
-    { label: 'Services', to: '/services' },
+    { label: 'Blog', to: '/blog' },
     { label: 'Contact', to: '/contact' },
   ]
 
@@ -63,10 +64,10 @@ function Navbar() {
           {/* Cart button */}
           <Link
             to="/cart"
-            className="flex items-center gap-2 bg-white text-white font-semibold px-3 sm:px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white">
-            🛒 <span className="hidden sm:inline"></span>
+            className="flex items-center gap-2 bg-white text-emerald-600 font-semibold px-2 sm:px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white relative">
+            🛒 <span className="hidden sm:inline">Cart</span>
             {totalItems > 0 && (
-              <span className="bg-white text-green-600 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute top-0 right-12 text-green-600 text-xs font-bold w-5 h-5 rounded-full">
                 {totalItems}
               </span>
             )}
