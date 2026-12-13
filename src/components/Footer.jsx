@@ -48,10 +48,10 @@ const socials = [
   { name: 'WhatsApp', url: 'https://wa.me/2347086855709', Icon: FaWhatsapp },
 ]
 const aboutLinks = [
-  { label: 'Service', to: '#' },
+  { label: 'About', to: 'about' },
   { label: 'Shop', to: '/shop' },
   { label: 'Cart', to: '/cart' },
-  { label: 'Blog', to: '#' },
+  { label: 'Blog', to: '/blog' },
 ]
 
 

@@ -8,6 +8,8 @@ import Shop from './pages/Shop'
 import Wishlist from './pages/Wishlist'
 import ProductDetails from './pages/ProductDetails'
 import Newsletter from  './components/Newsletter'
+import Blog from './pages/Blog'
+import BlogPost from './pages/BlogPost'
 import Footer from './components/Footer'
 
 
@@ -24,6 +26,8 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/product/:id" element={<ProductDetails />} />
         </Routes>
       </main>
