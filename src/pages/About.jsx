@@ -6,6 +6,7 @@ import reliabilityIcon from "../assets/icons/reliability.png";
 import innovationIcon from "../assets/icons/innovation.png";
 import communityIcon from "../assets/icons/community.png";
 import heroImg from "../assets/about-hero.jpg";
+import parallaxImg from "../assets/about-parallax.jpg";
 
 
 // ---------- DATA (edit the text here, the page updates by itself) ----------
@@ -106,6 +107,22 @@ function About() {
           ))}
         </div>
       </section>
+      {/* PARALLAX SECTION */}
+        <section className="relative bg-cover bg-center py-28 text-center text-white md:bg-fixed"
+        style={{ backgroundImage: `url(${parallaxImg})` }} >
+            {/* dark overlay for readable text */}
+            <div className="absolute inset-0 bg-black/60"></div>
+
+            <div className="relative mx-auto max-w-3xl px-4">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+                Shopping made simple, just for you
+                </h2>
+                <p className="text-lg">
+                At ShopEasy, we believe everyone deserves a smooth shopping experience.
+                Thank you for being part of our story. We can't wait to grow together.
+                </p>
+            </div>
+        </section>
 
       {/* 6. OUR HISTORY (timeline) */}
       <section className="bg-gray-50 px-4 py-16">
@@ -122,6 +139,7 @@ function About() {
           ))}
         </div>
       </section>
+      
 
       {/* 7. CALL TO ACTION (extra section) */}
       <section className="px-4 py-16 text-center">
@@ -132,6 +150,8 @@ function About() {
           Shop Now
         </Link>
       </section>
+
+      
     </div>
   );
 }
