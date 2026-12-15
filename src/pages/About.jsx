@@ -7,6 +7,7 @@ import innovationIcon from "../assets/icons/innovation.png";
 import communityIcon from "../assets/icons/community.png";
 import heroImg from "../assets/about-hero.jpg";
 import parallaxImg from "../assets/about-parallax.jpg";
+import { useEffect, useRef } from "react";
 
 
 // ---------- DATA (edit the text here, the page updates by itself) ----------
@@ -39,6 +40,29 @@ const history = [
 // ---------- PAGE ----------
 
 function About() {
+   const videoRef = useRef(null);
+
+    useEffect(() => {
+      const frame = videoRef.current;
+      if (!frame) return;
+
+      const sendCommand = (command) => {
+        frame.contentWindow?.postMessage(
+          JSON.stringify({ event: "command", func: command, args: [] }),
+          "*"
+        );
+      };
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          sendCommand(entry.isIntersecting ? "playVideo" : "pauseVideo");
+        },
+        { threshold: 0.5 }
+      );
+
+      observer.observe(frame);
+      return () => observer.disconnect();
+    }, []);
   return (
     <div>
       {/* 1. HERO */}
@@ -124,21 +148,34 @@ function About() {
             </div>
         </section>
 
-      {/* 6. OUR HISTORY (timeline) */}
+      {/* 6. OUR HISTORY (timeline + video) */}
       <section className="bg-gray-50 px-4 py-16">
         <h2 className="mb-10 text-center text-3xl font-bold">Our History</h2>
-        <div className="mx-auto max-w-3xl border-l-4 border-green-600 pl-6">
-          {history.map((h) => (
-            <div key={h.year} className="mb-8 last:mb-0">
-              <span className="rounded bg-green-600 px-3 py-1 text-sm font-semibold text-white">
-                {h.year}
-              </span>
-              <h3 className="mt-2 text-lg font-semibold">{h.title}</h3>
-              <p className="text-sm text-gray-600">{h.text}</p>
-            </div>
-          ))}
+
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+          {/* LEFT: timeline */}
+          <div className="border-l-4 border-green-600 pl-6">
+            {history.map((h) => (
+              <div key={h.year} className="mb-8 last:mb-0">
+                <span className="rounded bg-green-600 px-3 py-1 text-sm font-semibold text-white">
+                  {h.year}
+                </span>
+                <h3 className="mt-2 text-lg font-semibold">{h.title}</h3>
+                <p className="text-sm text-gray-600">{h.text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* RIGHT: video */}
+          <iframe ref={videoRef}
+       src="https://assets.pinterest.com/ext/embed.html?id=1138777455817431321" height="500" width="450" frameborder="0" scrolling="no"  title="Our history video"
+             allow="autoplay; encrypted-media; picture-in-picture"
+             allowFullScreen ></iframe>
+          
         </div>
       </section>
+
+     
       
 
       {/* 7. CALL TO ACTION (extra section) */}
