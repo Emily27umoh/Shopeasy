@@ -64,7 +64,7 @@ function Navbar() {
           {/* Cart button */}
           <Link
             to="/cart"
-            className="flex items-center gap-2 bg-white text-emerald-600 font-semibold px-2 sm:px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white relative">
+            className="flex items-center gap-2 bg-white text-emerald-600 font-semibold px-2 sm:px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white relative border border-gray-100 ">
             🛒 <span className="hidden sm:inline">Cart</span>
             {totalItems > 0 && (
               <span className="absolute top-0 right-12 text-green-600 text-xs font-bold w-5 h-5 rounded-full">
@@ -76,7 +76,7 @@ function Navbar() {
           {/* Login: laptops only */}
           <button
             onClick={() => setShowLogin(true)}
-            className="hidden md:block bg-white text-emerald-600 font-semibold px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white"
+            className="hidden md:block bg-white text-emerald-600 font-semibold px-4 py-2 rounded-md hover:bg-emerald-600 hover:text-white border border-gray-100 cursor-pointer "
           >
             Login
           </button>

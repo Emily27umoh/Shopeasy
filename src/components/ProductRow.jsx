@@ -4,14 +4,9 @@ import { useCart } from '../context/CartContext'
 // ⭐ New: the wishlist tools
 import { useWishlist } from '../context/WishlistContext'
 
-const PER_PAGE = 5
+const PER_PAGE = 4
 
-const reasons = [
-  'Fast & Reliable Delivery',
-  'Secure Payments',
-  'Easy Returns',
-  '24/7 Support',
-]
+
 
 function formatPrice(amount) {
   return '₦' + Math.round(amount).toLocaleString('en-NG')
@@ -55,7 +50,7 @@ function ProductRow({ title, products, showWhy = false }) {
 
       <div className={showWhy ? 'grid gap-6 lg:grid-cols-[1fr_15rem]' : ''}>
         <div className="min-w-0">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {visibleProducts.map((p) => (
               // ONE card = ONE big box
               <div
@@ -114,22 +109,7 @@ function ProductRow({ title, products, showWhy = false }) {
             ))}
           </div>
         </div>
-
-        {showWhy && (
-          <aside className="bg-green-50 rounded-xl p-5 h-fit">
-            <h3 className="font-bold text-lg">Why Shop With Us?</h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              {reasons.map((reason) => (
-                <li key={reason} className="flex items-center gap-2">
-                  <span className="bg-green-700 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center">
-                    ✓
-                  </span>
-                  {reason}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
+        
       </div>
     </div>
   )

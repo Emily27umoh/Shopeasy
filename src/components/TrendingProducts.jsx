@@ -48,7 +48,7 @@ function TrendingProducts() {
   const jewelery = products.filter((p) => p.category === 'jewelery' )
 
   return (
-    <section id="products" className="p-6 max-w-7xl mx-auto">
+    <section id="products" className="p-6 max-w-7xl mx-auto ">
       {loading && <p className="text-gray-500">Loading products...</p>}
 
       {error && (
@@ -62,7 +62,9 @@ function TrendingProducts() {
 
       {!loading && !error && (
         <>
-          <ProductRow title="Trending Products" products={trending}  />
+         <div className="bg-gray-100 rounded-2xl p-6 mb-10">
+            <ProductRow title="Trending Products" products={trending} />
+          </div>
           <ProductRow title="Electronics" products={electronics} />
           {/* ⭐ The advert bar. Change the words to anything you like. */}
           <AdBanner
