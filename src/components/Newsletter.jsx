@@ -31,8 +31,8 @@ function Newsletter() {
     // bg-cover = fill the whole box. bg-center = keep the middle visible.
     // bg-gray-900 = a dark color that shows if the image is missing.
     <section
-      className="relative bg-gray-900 bg-cover bg-center text-white"
-      style={{ backgroundImage: "url('/news.jpg')" }}
+      className="relative bg-gray-100 bg-cover bg-center text-white"
+      
     >
       {/* ⭐ OVERLAY: a see-through dark layer over the photo so the text is easy to read.
           Change 70 to a smaller number for a lighter photo, or bigger for darker. */}
@@ -85,12 +85,12 @@ function Newsletter() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   aria-label="Email address"
-                  className="flex-1 w-full rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                  className="flex-1 w-full rounded-lg px-4 py-3 text-white border border-gray-100 focus:outline-none focus:ring-2 focus:ring-yellow-400"
                 />
 
                 <button
                   type="submit"
-                  className="bg-yellow-400 text-gray-900 font-semibold px-6 py-3 rounded-lg hover:bg-yellow-300"
+                  className="bg-white text-emerald-600 font-bold px-6 py-3 rounded-lg hover:bg-yellow-300"
                 >
                   Subscribe
                 </button>
