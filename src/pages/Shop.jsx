@@ -1,269 +1,275 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { FiSearch } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
-import { shopCategories } from "../data/shopProducts";
-import { getShopImage, placeholderImage } from "../data/shopImages";
-import hero1 from "../assets/hero/hero-1.jpg";
-import hero2 from "../assets/hero/hero-2.jpg";
-import hero3 from "../assets/hero/hero-1.jpg";
 
-// ---------- HELPERS ----------
+// The API prices are in dollars. One rate is used for the card AND the cart,
+// so the price always matches.
+const NAIRA_RATE = 1500;
 
+// The category pills. value = the word the API uses, label = what people see.
+const CATEGORIES = [
+  { value: "all", label: "All" },
+  { value: "men's clothing", label: "Men's Clothing" },
+  { value: "women's clothing", label: "Women's Clothing" },
+  { value: "jewelery", label: "Jewelry" },
+  { value: "electronics", label: "Electronics" },
+];
+
+// Turns 25000 into ₦25,000
 function formatPrice(amount) {
   return "₦" + Math.round(amount).toLocaleString("en-NG");
 }
 
-function scrollToSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-// Each section gets its own colour, fading from orange to light peach
-const FROM = [253, 186, 116]; // orange
-const TO = [255, 241, 230]; // light peach
-
-function sectionColor(index, total) {
-  const t = total <= 1 ? 0 : index / (total - 1);
-  const rgb = FROM.map((start, i) => Math.round(start + (TO[i] - start) * t));
-  return `rgb(${rgb.join(",")})`;
-}
-
-// ---------- 1. HERO CAROUSEL (3 slides) ----------
-
-const slides = [
-  {
-    tag: "Mega Deals",
-    title: "Big Savings on Home Appliances",
-    text: "Refrigerators, freezers and more at prices you will love.",
-    button: "Shop Refrigerators",
-    target: "cat-refrigerators",
-    image: hero1,
-  },
-  {
-    tag: "New Arrivals",
-    title: "Latest Phones & Laptops",
-    text: "Stay connected and productive with the newest gadgets.",
-    button: "Shop Phones",
-    target: "cat-phones",
-    image: hero2,
-  },
-  {
-    tag: "Stay Powered",
-    title: "Never Sit in the Dark Again",
-    text: "Inverters, solar panels and generators for your home.",
-    button: "Shop Power & Solar",
-    target: "cat-power",
-    image: hero3,
-  },
-];
-function HeroCarousel() {
-  const [index, setIndex] = useState(0);
-
-  // moves to the next slide every 5 seconds (the timer restarts when you click)
-  useEffect(() => {
-    const timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 5000);
-    return () => clearInterval(timer);
-  }, [index]);
-
-  const prev = () => setIndex((index - 1 + slides.length) % slides.length);
-  const next = () => setIndex((index + 1) % slides.length);
-
-  return (
-    <section className="relative overflow-hidden">
-      <div
-        className="flex transition-transform duration-700 ease-in-out"
-        style={{ transform: `translateX(-${index * 100}%)` }}
-      >
-        {slides.map((s) => (
-          <div
-            key={s.title}
-            className="relative min-w-full bg-cover bg-center text-white"
-            style={{ backgroundImage: `url(${s.image})` }}
-          >
-            {/* dark layer so the text is easy to read */}
-            <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent"></div>
-
-            <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-32">
-              <div className="max-w-xl text-center md:text-left">
-                <span className="inline-block rounded-full bg-orange-500 px-4 py-1 text-sm font-semibold">
-                  {s.tag}
-                </span>
-                <h1 className="mt-4 text-3xl font-extrabold md:text-5xl">{s.title}</h1>
-                <p className="mt-3 text-lg opacity-90">{s.text}</p>
-                <button
-                  onClick={() => scrollToSection(s.target)}
-                  className="mt-6 rounded-full bg-white px-8 py-3 font-semibold text-orange-600 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-                >
-                  {s.button}
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* arrows */}
-      <button
-        onClick={prev}
-        aria-label="Previous slide"
-        className="absolute left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 rounded-full bg-white/70 text-xl shadow transition hover:scale-110 hover:bg-white sm:block"
-      >
-        ‹
-      </button>
-      <button
-        onClick={next}
-        aria-label="Next slide"
-        className="absolute right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 rounded-full bg-white/70 text-xl shadow transition hover:scale-110 hover:bg-white sm:block"
-      >
-        ›
-      </button>
-
-      {/* dots */}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-        {slides.map((s, i) => (
-          <button
-            key={s.title}
-            onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-2.5 rounded-full bg-white transition-all duration-300 ${
-              i === index ? "w-8" : "w-2.5 opacity-60"
-            }`}
-          />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ---------- 2. CATEGORY BAR (like a navbar) ----------
-
-function CategoryBar({ active }) {
-  return (
-    <nav className="sticky top-0 z-30 bg-white/95 shadow backdrop-blur">
-      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3">
-        {shopCategories.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => scrollToSection(`cat-${c.id}`)}
-            className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition duration-300 hover:-translate-y-0.5 ${
-              active === c.id
-                ? "border-orange-500 bg-orange-500 text-white"
-                : "border-orange-200 bg-white text-gray-700 hover:bg-orange-100"
-            }`}
-          >
-            <span>{c.icon}</span>
-            {c.name}
-          </button>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
-// ---------- 3. PRODUCT CARD ----------
-
-function ProductCard({ product, icon }) {
+function Shop() {
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
-  const [added, setAdded] = useState(false);
+  const navigate = useNavigate();
 
-  // the product photo if you added one, otherwise a peach picture with an emoji
-  const image = getShopImage(product.name) || placeholderImage(icon);
-  const item = { ...product, image };
+  // Memory boxes: the products, waiting, problems, and the three filters
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
+  const [sort, setSort] = useState("featured");
 
-  function handleAdd() {
-    addToCart(item);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
+  // Fetch the products once, when the page opens
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const response = await fetch("https://fakestoreapi.com/products");
+        if (!response.ok) {
+          throw new Error("Request failed");
+        }
+        const data = await response.json();
+
+        // Reshape each product so it matches what our cart expects.
+        // ⭐ price is already in NAIRA here, so the cart gets the right number.
+        const cleaned = data.map((item) => ({
+          id: item.id,
+          name: item.title,
+          image: item.image,
+          category: item.category,
+          rating: item.rating?.rate ?? 0,
+          reviews: item.rating?.count ?? 0,
+          price: Math.round(item.price * NAIRA_RATE),
+        }));
+
+        setProducts(cleaned);
+      } catch (err) {
+        console.error(err);
+        setError("Could not load products. Check your internet and try again.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
+  // ⭐ Keep only the products that match the category AND the search words,
+  // then sort them. (filter makes a new list, so sorting it is safe.)
+  const shown = products
+    .filter((p) => category === "all" || p.category === category)
+    .filter((p) => p.name.toLowerCase().includes(search.trim().toLowerCase()))
+    .sort((a, b) => {
+      if (sort === "low") return a.price - b.price;
+      if (sort === "high") return b.price - a.price;
+      if (sort === "rating") return b.rating - a.rating;
+      return 0; // "featured" = the original order
+    });
+
+  // How many products are in a category (for the number on each pill)
+  function countFor(value) {
+    if (value === "all") return products.length;
+    return products.filter((p) => p.category === value).length;
+  }
+
+  function clearFilters() {
+    setSearch("");
+    setCategory("all");
+    setSort("featured");
+  }
+
+  // ⭐ Add to the shared cart, then open the Cart page
+  function handleAddToCart(product) {
+    addToCart(product);
+    navigate("/cart");
   }
 
   return (
-    <div className="group flex flex-col rounded-2xl bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:ring-2 hover:ring-orange-300">
-      <div className="relative h-44 overflow-hidden rounded-xl bg-orange-50">
-        <img
-          src={image}
-          alt={product.name}
-          className="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-110 group-hover:rotate-1"
-        />
+    <div className="bg-gray-50">
 
-        <button
-          onClick={() => toggleWishlist(item)}
-          title="Save to wishlist"
-          className={`absolute right-2 top-2 h-8 w-8 rounded-full border bg-white text-lg transition duration-200 hover:scale-125 active:scale-90 ${
-            isInWishlist(product.id) ? "text-red-500" : "text-gray-400 hover:text-red-500"
-          }`}
-        >
-          {isInWishlist(product.id) ? "♥" : "♡"}
-        </button>
-      </div>
+      {/* BANNER with the search box */}
+      <section className="bg-green-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 text-center">
+          <h1 className="text-3xl md:text-5xl font-bold">Shop</h1>
+          <p className="mt-2 text-green-100">
+            Find the products you love at great prices.
+          </p>
 
-      <h3 className="mt-3 min-h-10 text-sm font-semibold line-clamp-2">{product.name}</h3>
-      <p className="mt-1 font-bold text-orange-600">{formatPrice(product.price)}</p>
-
-      <button
-        onClick={handleAdd}
-        className={`mt-3 w-full rounded-lg py-2 text-sm font-semibold text-white transition duration-300 group-hover:shadow-lg ${
-          added ? "bg-green-600" : "bg-orange-500 hover:bg-orange-600"
-        }`}
-      >
-        {added ? "Added ✓" : "Add to Cart"}
-      </button>
-    </div>
-  );
-}
-
-// ---------- 4. THE SHOP PAGE ----------
-
-function Shop() {
-  const [active, setActive] = useState(shopCategories[0].id);
-
-  // highlights the category button of the section you are currently reading
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id.replace("cat-", ""));
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-
-    shopCategories.forEach((c) => {
-      const el = document.getElementById(`cat-${c.id}`);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div>
-      <HeroCarousel />
-      <CategoryBar active={active} />
-
-      {shopCategories.map((cat, i) => (
-        <section
-          key={cat.id}
-          id={`cat-${cat.id}`}
-          className="scroll-mt-16 px-4 py-12"
-          style={{ backgroundColor: sectionColor(i, shopCategories.length) }}
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-6 flex items-center gap-3">
-              <span className="text-3xl">{cat.icon}</span>
-              <h2 className="text-2xl font-bold text-orange-950">{cat.name}</h2>
-              <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-orange-700">
-                {cat.items.length} items
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {cat.items.map((p) => (
-                <ProductCard key={p.id} product={p} icon={cat.icon} />
-              ))}
-            </div>
+          <div className="relative max-w-xl mx-auto mt-6">
+            <FiSearch
+              size={20}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            />
+            <input
+              type="text"
+              placeholder="Search products..."
+              aria-label="Search products"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-full pl-12 pr-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            />
           </div>
-        </section>
-      ))}
+        </div>
+      </section>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+        {/* CATEGORY PILLS (scroll sideways on small phones) */}
+        <div className="flex gap-2 overflow-x-auto pb-2">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.value}
+              onClick={() => setCategory(c.value)}
+              className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold border ${
+                category === c.value
+                  ? "bg-green-700 text-white border-green-700"
+                  : "bg-white text-gray-700 hover:bg-gray-100"
+              }`}
+            >
+              {c.label}{" "}
+              <span className="opacity-70">({countFor(c.value)})</span>
+            </button>
+          ))}
+        </div>
+
+        {/* TOOLBAR: result count and sort */}
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-sm text-gray-500">
+            {loading
+              ? "Loading..."
+              : `${shown.length} ${shown.length === 1 ? "product" : "products"}`}
+          </p>
+
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            aria-label="Sort products"
+            className="border rounded-lg px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-green-700"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        {/* LOADING: grey placeholder cards */}
+        {loading && (
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-80 rounded-xl bg-gray-200 animate-pulse"
+              ></div>
+            ))}
+          </div>
+        )}
+
+        {/* ERROR */}
+        {error && (
+          <div className="mt-8 text-center">
+            <p className="text-red-600">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-3 bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
+        {/* NOTHING MATCHED */}
+        {!loading && !error && shown.length === 0 && (
+          <div className="mt-8 bg-white border rounded-xl p-10 text-center">
+            <p className="text-gray-600">No products found.</p>
+            <button
+              onClick={clearFilters}
+              className="mt-4 bg-green-700 text-white px-6 py-2 rounded-lg hover:bg-green-800"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        {/* THE PRODUCT GRID: 2 columns on phones, 3 on tablets, 4 on laptops */}
+        {!loading && !error && shown.length > 0 && (
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {shown.map((p) => (
+              // ONE card = ONE big box
+              <div
+                key={p.id}
+                className="bg-white rounded-xl border p-3 sm:p-4 flex flex-col hover:shadow-lg transition"
+              >
+                {/* IMAGE (opens the product page) with the wishlist heart on top */}
+                <div className="relative h-40 sm:h-48">
+                  <Link to={`/product/${p.id}`} className="block w-full h-full">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain"
+                    />
+                  </Link>
+
+                  <button
+                    onClick={() => toggleWishlist(p)}
+                    title="Save to wishlist"
+                    aria-label="Save to wishlist"
+                    className={`absolute top-0 right-0 bg-white border rounded-full w-8 h-8 text-lg ${
+                      isInWishlist(p.id)
+                        ? "text-red-500"
+                        : "text-gray-400 hover:text-red-500"
+                    }`}
+                  >
+                    {isInWishlist(p.id) ? "♥" : "♡"}
+                  </button>
+                </div>
+
+                <p className="mt-3 text-xs text-emerald-700 capitalize">
+                  {p.category}
+                </p>
+
+                {/* ⭐ THE TITLE LINKS TO THE PRODUCT DETAILS PAGE */}
+                <h2 className="mt-1 font-semibold text-gray-800 text-sm sm:text-base line-clamp-2 min-h-10 sm:min-h-12">
+                  <Link to={`/product/${p.id}`} className="hover:text-green-700">
+                    {p.name}
+                  </Link>
+                </h2>
+
+                <p className="text-xs text-gray-500 mt-1">
+                  <span className="text-yellow-500">★</span> {p.rating} ({p.reviews})
+                </p>
+
+                <p className="text-lg font-bold text-gray-900 mt-2 mb-3">
+                  {formatPrice(p.price)}
+                </p>
+
+                {/* ⭐ ADD TO CART: adds the item, then opens the Cart page */}
+                <button
+                  onClick={() => handleAddToCart(p)}
+                  className="mt-auto w-full bg-green-700 text-white rounded-lg py-2.5 text-sm font-semibold hover:bg-green-800 transition"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </main>
     </div>
   );
 }
