@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FiSearch } from "react-icons/fi";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 
@@ -23,6 +22,16 @@ function formatPrice(amount) {
 }
 
 function Shop() {
+  const heroFiles = import.meta.glob("../assets/shop/hero.jpg", {
+    eager: true,
+    import: "default",
+  });
+  const HERO_IMAGE = Object.values(heroFiles)[0];
+
+  // If no picture is found, the banner stays solid green and this tells you why
+  if (!HERO_IMAGE) {
+    console.warn("Shop hero image not found. Save it as src/assets/shop/hero.jpg");
+  }
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const navigate = useNavigate();
@@ -101,29 +110,24 @@ function Shop() {
 
   return (
     <div className="bg-gray-50">
+     {/* BANNER with a background image */}
+      <section
+        className="relative bg-green-800 bg-cover bg-center text-white"
+        style={HERO_IMAGE ? { backgroundImage: `url('${HERO_IMAGE}')` } : undefined}
+      >
+        {/* OVERLAY: a see-through dark layer so the text is easy to read.
+            Use a smaller number for a lighter photo (bg-black/40)
+            or a bigger one for darker (bg-black/75). */}
+        <div className="absolute inset-0 bg-black/60"></div>
 
-      {/* BANNER with the search box */}
-      <section className="bg-green-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-14 text-center">
+        {/* CONTENT: "relative" lifts it above the overlay */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-24 text-center">
           <h1 className="text-3xl md:text-5xl font-bold">Shop</h1>
-          <p className="mt-2 text-green-100">
+          <p className="mt-2 text-gray-100">
             Find the products you love at great prices.
           </p>
 
-          <div className="relative max-w-xl mx-auto mt-6">
-            <FiSearch
-              size={20}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-            <input
-              type="text"
-              placeholder="Search products..."
-              aria-label="Search products"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-full pl-12 pr-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-            />
-          </div>
+          
         </div>
       </section>
 
